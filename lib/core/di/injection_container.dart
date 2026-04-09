@@ -9,14 +9,30 @@ import '../../features/camera/domain/usecases/take_picture.dart';
 import '../../features/camera/domain/usecases/toggle_camera.dart';
 import '../../features/camera/domain/usecases/toggle_flash.dart';
 import '../../features/camera/presentation/bloc/camera_bloc.dart';
+import '../../features/motion/data/datasources/motion_sensor_datasource.dart';
+import '../../features/motion/data/repositories/motion_repository_impl.dart';
+import '../../features/motion/domain/repositories/motion_repository_impl.dart';
+import '../../features/motion/domain/usecases/stream_motion_data.dart';
+import '../../features/motion/presentation/bloc/motion_bloc.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
   _initCamera();
-  // _initMotion();    // plug in next feature here
+  _initMotion();    // plug in next feature here
   // _initLocation();
   // _initEnvironment();
+}
+
+void _initMotion() {
+  sl.registerLazySingleton<MotionDataSource>(() => MotionDataSourceImpl());
+  sl.registerLazySingleton<MotionRepository>(
+        () => MotionRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton(() => StreamMotionData(sl()));
+  sl.registerFactory(
+        () => MotionBloc(streamMotionData: sl()),
+  );
 }
 
 void _initCamera() {
@@ -49,3 +65,4 @@ void _initCamera() {
     ),
   );
 }
+

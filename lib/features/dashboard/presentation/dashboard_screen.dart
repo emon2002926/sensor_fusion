@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sensor_fusion/core/widgets/buttons/app_button.dart';
 import 'package:sensor_fusion/core/widgets/text/app_text.dart';
+import 'package:sensor_fusion/features/motion/presentation/motion_screen.dart';
 
 import '../../../core/di/injection_container.dart' as di;
 import '../../../core/util/app_navigation.dart';
@@ -20,21 +21,34 @@ class DashboardScreen extends StatefulWidget {
       return  Scaffold(
         backgroundColor: Colors.white,
         body: SafeArea(
-          child: Center(
-            child: Column(
-              children: [
-                AppText(data: 'Dashboard Screen',color: Colors.black87,),
-                AppButton(buttonText: 'Camera',
-                    onPressed: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const CameraScreen()),
-                      );
-                    }
-                )
-              ],
-            ),
+          child: Container(
+            width: double.infinity,
+            height: double.infinity,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppText(data: 'Dashboard Screen',color: Colors.black87,),
+                  AppButton(buttonText: 'Camera',
+                      onPressed: (){
+                        AppNavigation.push(
+                          const CameraScreen(),
+                        );
+                      }
+                  ),
+                  SizedBox(height: 20,),
+                  AppButton(buttonText: 'motion',
+                      onPressed: (){
+                        AppNavigation.push(
+                          const MotionScreen(),
+                        );
+                      }
+                  ),
 
+                ],
+              ),
+
+            ),
           ),
         ),
       );

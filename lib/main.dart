@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'core/util/app_navigation.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/di/injection_container.dart' as di;
 import 'features/camera/presentation/bloc/camera_bloc.dart';
+import 'features/motion/presentation/bloc/motion_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,16 +33,24 @@ class MyApp extends StatelessWidget {
         BlocProvider<CameraBloc>(
           create: (_) => di.sl<CameraBloc>(),
         ),
+
+        // BlocProvider<MotionBloc>(
+        //   create: (_) => di.sl<MotionBloc>(),
+        // ),
+
         // Add next features here as you build them:
-        // BlocProvider<MotionBloc>(create: (_) => di.sl<MotionBloc>()),
+        BlocProvider<MotionBloc>(create: (_) => di.sl<MotionBloc>()),
         // BlocProvider<LocationBloc>(create: (_) => di.sl<LocationBloc>()),
       ],
       child: MaterialApp(
         title: 'Sensor Portfolio',
+        navigatorKey: AppNavigation.navigatorKey,
+
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           brightness: Brightness.dark,
           scaffoldBackgroundColor: Colors.black,
+
           colorScheme: const ColorScheme.dark(
             primary: Colors.white,
             surface: Color(0xFF0A0A0A),
