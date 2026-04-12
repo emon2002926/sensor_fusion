@@ -8,6 +8,7 @@ import '../../../core/di/injection_container.dart' as di;
 import '../../../core/util/app_navigation.dart';
 import '../../camera/presentation/bloc/camera_bloc.dart';
 import '../../camera/presentation/camera_screen.dart';
+import '../../environment/presentation/environment_screen.dart';
 class DashboardScreen extends StatefulWidget {
     const DashboardScreen({super.key});
 
@@ -41,6 +42,14 @@ class DashboardScreen extends StatefulWidget {
                       onPressed: (){
                         AppNavigation.push(
                           const MotionScreen(),
+                        );
+                      }
+                  ),
+                  SizedBox(height: 20,),
+                  AppButton(buttonText: 'Environment',
+                      onPressed: (){
+                        AppNavigation.push(
+                          const EnvironmentScreen(),
                         );
                       }
                   ),

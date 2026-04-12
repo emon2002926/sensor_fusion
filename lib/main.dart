@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/di/injection_container.dart' as di;
 import 'features/camera/presentation/bloc/camera_bloc.dart';
+import 'features/environment/presentation/bloc/environment_bloc.dart';
 import 'features/motion/presentation/bloc/motion_bloc.dart';
 
 void main() async {
@@ -34,11 +35,9 @@ class MyApp extends StatelessWidget {
           create: (_) => di.sl<CameraBloc>(),
         ),
 
-        // BlocProvider<MotionBloc>(
-        //   create: (_) => di.sl<MotionBloc>(),
-        // ),
-
-        // Add next features here as you build them:
+        BlocProvider<EnvironmentBloc>(
+          create: (_) => di.sl<EnvironmentBloc>(),
+        ),
         BlocProvider<MotionBloc>(create: (_) => di.sl<MotionBloc>()),
         // BlocProvider<LocationBloc>(create: (_) => di.sl<LocationBloc>()),
       ],

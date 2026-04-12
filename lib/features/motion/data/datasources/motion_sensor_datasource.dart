@@ -13,9 +13,6 @@ class MotionDataSourceImpl implements MotionDataSource{
 
 double _gx = 0,_gy=0,_gz=0;
 
-
-
-
   @override
   void dispose() {
     // TODO: implement dispose

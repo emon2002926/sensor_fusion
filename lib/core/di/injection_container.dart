@@ -9,6 +9,11 @@ import '../../features/camera/domain/usecases/take_picture.dart';
 import '../../features/camera/domain/usecases/toggle_camera.dart';
 import '../../features/camera/domain/usecases/toggle_flash.dart';
 import '../../features/camera/presentation/bloc/camera_bloc.dart';
+import '../../features/environment/data/datasources/environment_datasource.dart';
+import '../../features/environment/data/repositories/environment_repository_impl.dart';
+import '../../features/environment/domain/repositories/environment_repository.dart';
+import '../../features/environment/domain/usecases/stream_environment_data.dart';
+import '../../features/environment/presentation/bloc/environment_bloc.dart';
 import '../../features/motion/data/datasources/motion_sensor_datasource.dart';
 import '../../features/motion/data/repositories/motion_repository_impl.dart';
 import '../../features/motion/domain/repositories/motion_repository_impl.dart';
@@ -21,7 +26,7 @@ Future<void> initDependencies() async {
   _initCamera();
   _initMotion();    // plug in next feature here
   // _initLocation();
-  // _initEnvironment();
+  _initEnvironment();
 }
 
 void _initMotion() {
@@ -63,6 +68,19 @@ void _initCamera() {
       setZoom: sl(),
       takePicture: sl(),
     ),
+  );
+}
+
+void _initEnvironment() {
+  sl.registerLazySingleton<EnvironmentDataSource>(
+        () => EnvironmentDataSourceImpl(),
+  );
+  sl.registerLazySingleton<EnvironmentRepository>(
+        () => EnvironmentRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton(() => StreamEnvironmentData(sl()));
+  sl.registerFactory(
+        () => EnvironmentBloc(streamEnvironmentData: sl()),
   );
 }
 
