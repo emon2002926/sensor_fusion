@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/util/app_navigation.dart';
+import 'features/connectivity/presentation/bloc/connectivity_bloc.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
 
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/di/injection_container.dart' as di;
 import 'features/camera/presentation/bloc/camera_bloc.dart';
 import 'features/environment/presentation/bloc/environment_bloc.dart';
+import 'features/location/presentation/bloc/location_bloc.dart';
 import 'features/motion/presentation/bloc/motion_bloc.dart';
 
 void main() async {
@@ -40,6 +42,12 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<MotionBloc>(create: (_) => di.sl<MotionBloc>()),
         // BlocProvider<LocationBloc>(create: (_) => di.sl<LocationBloc>()),
+        BlocProvider<ConnectivityBloc>(
+          create: (_) => di.sl<ConnectivityBloc>(),
+        ),
+        BlocProvider<LocationBloc>(
+          create: (_) => di.sl<LocationBloc>(),
+        ),
       ],
       child: MaterialApp(
         title: 'Sensor Portfolio',

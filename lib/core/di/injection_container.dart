@@ -9,11 +9,24 @@ import '../../features/camera/domain/usecases/take_picture.dart';
 import '../../features/camera/domain/usecases/toggle_camera.dart';
 import '../../features/camera/domain/usecases/toggle_flash.dart';
 import '../../features/camera/presentation/bloc/camera_bloc.dart';
+import '../../features/connectivity/data/datasources/connectivity_datasource.dart';
+import '../../features/connectivity/data/repositories/connectivity_repository_impl.dart';
+import '../../features/connectivity/domain/repositories/connectivity_repository.dart';
+import '../../features/connectivity/domain/usecases/start_bluetooth_scan.dart';
+import '../../features/connectivity/domain/usecases/stop_bluetooth_scan.dart';
+import '../../features/connectivity/domain/usecases/stream_connectivity.dart';
+import '../../features/connectivity/presentation/bloc/connectivity_bloc.dart';
 import '../../features/environment/data/datasources/environment_datasource.dart';
 import '../../features/environment/data/repositories/environment_repository_impl.dart';
 import '../../features/environment/domain/repositories/environment_repository.dart';
 import '../../features/environment/domain/usecases/stream_environment_data.dart';
 import '../../features/environment/presentation/bloc/environment_bloc.dart';
+import '../../features/location/data/datasources/location_datasource.dart';
+import '../../features/location/data/repositories/location_repository_impl.dart';
+import '../../features/location/domain/repositories/location_repository.dart';
+import '../../features/location/domain/usecases/request_location_permission.dart';
+import '../../features/location/domain/usecases/stream_location.dart';
+import '../../features/location/presentation/bloc/location_bloc.dart';
 import '../../features/motion/data/datasources/motion_sensor_datasource.dart';
 import '../../features/motion/data/repositories/motion_repository_impl.dart';
 import '../../features/motion/domain/repositories/motion_repository_impl.dart';
@@ -27,6 +40,10 @@ Future<void> initDependencies() async {
   _initMotion();    // plug in next feature here
   // _initLocation();
   _initEnvironment();
+  _initConnectivity();
+  _initLocation();
+
+
 }
 
 void _initMotion() {
@@ -84,3 +101,34 @@ void _initEnvironment() {
   );
 }
 
+void _initConnectivity() {
+  sl.registerLazySingleton<ConnectivityDataSource>(
+        () => ConnectivityDataSourceImpl(),
+  );
+  sl.registerLazySingleton<ConnectivityRepository>(
+        () => ConnectivityRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton(() => StreamConnectivity(sl()));
+  sl.registerLazySingleton(() => StartBluetoothScan(sl()));
+  sl.registerLazySingleton(() => StopBluetoothScan(sl()));
+  sl.registerFactory(() => ConnectivityBloc(
+    streamConnectivity: sl(),
+    startBluetoothScan: sl(),
+    stopBluetoothScan: sl(),
+  ));
+}
+
+void _initLocation() {
+  sl.registerLazySingleton<LocationDataSource>(
+        () => LocationDataSourceImpl(),
+  );
+  sl.registerLazySingleton<LocationRepository>(
+        () => LocationRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton(() => StreamLocation(sl()));
+  sl.registerLazySingleton(() => RequestLocationPermission(sl()));
+  sl.registerFactory(() => LocationBloc(
+    streamLocation: sl(),
+    requestPermission: sl(),
+  ));
+}

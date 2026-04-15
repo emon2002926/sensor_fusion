@@ -51,5 +51,15 @@
     <key>NSMicrophoneUsageDescription</key>
     <string>Microphone access for video recording</string>
 
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Bluetooth access to scan nearby devices</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Location needed for WiFi network name</string>
+
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+      <string>magnetometer</string>
+    </array>
+
 </dict>
 </plist>

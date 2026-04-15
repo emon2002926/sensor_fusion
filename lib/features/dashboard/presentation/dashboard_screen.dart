@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sensor_fusion/core/widgets/buttons/app_button.dart';
 import 'package:sensor_fusion/core/widgets/text/app_text.dart';
+import 'package:sensor_fusion/features/location/presentation/location_screen.dart';
 import 'package:sensor_fusion/features/motion/presentation/motion_screen.dart';
 
 import '../../../core/di/injection_container.dart' as di;
 import '../../../core/util/app_navigation.dart';
 import '../../camera/presentation/bloc/camera_bloc.dart';
 import '../../camera/presentation/camera_screen.dart';
+import '../../connectivity/presentation/connectivity_screen.dart';
 import '../../environment/presentation/environment_screen.dart';
 class DashboardScreen extends StatefulWidget {
     const DashboardScreen({super.key});
@@ -50,6 +52,25 @@ class DashboardScreen extends StatefulWidget {
                       onPressed: (){
                         AppNavigation.push(
                           const EnvironmentScreen(),
+                        );
+                      }
+                  ),
+                  SizedBox(height: 20,),
+
+                  AppButton(buttonText: 'Connectivity',
+                      onPressed: (){
+                        AppNavigation.push(
+                          const ConnectivityScreen(),
+                        );
+                      }
+                  ),
+
+                  SizedBox(height: 20,),
+
+                  AppButton(buttonText: 'Location ',
+                      onPressed: (){
+                        AppNavigation.push(
+                          const LocationScreen(),
                         );
                       }
                   ),
