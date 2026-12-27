@@ -1,16 +1,19 @@
-# sensor_fusion
+# Sensor Fusion
 
-A new Flutter project.
+A Flutter device-capability sample exploring how connectivity, Bluetooth and sensor-related features can be organized into separate presentation, domain and data layers.
 
-## Getting Started
+## Start here: connectivity and Bluetooth scanning
 
-This project is a starting point for a Flutter application.
+1. [Connectivity BLoC](lib/features/connectivity/presentation/bloc/connectivity_bloc.dart) subscribes to a connectivity stream and maps live data or errors to presentation states. It also routes Bluetooth scan start and stop events to domain use cases.
+2. [Connectivity domain layer](lib/features/connectivity/domain) defines the entities, repository contract and use cases.
+3. [Connectivity repository implementation](lib/features/connectivity/data/repositories/connectivity_repository_impl.dart) delegates stream and scanning operations to a data-source abstraction.
 
-A few resources to get you started if this is your first Flutter project:
+Additional feature folders under [lib/features](lib/features) include camera, environment, location, motion and dashboard.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Technical stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter and Dart, flutter_bloc, get_it
+- connectivity_plus, network_info_plus and flutter_blue_plus
+- geolocator, flutter_compass and sensors_plus
+
+See [pubspec.yaml](pubspec.yaml) for the declared packages and versions. This is an inspectable code sample. Device permissions and plugin availability vary by hardware and operating system; this README does not claim verified hardware support, release status or passing runtime tests.
